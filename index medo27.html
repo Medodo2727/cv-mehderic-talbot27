@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEHDERIC TALBOT - CV Interactif</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <style>
+        :root {
+            --bg: #0a0a0f;
+            --bg2: #111118;
+            --bg3: #181824;
+            --card: #16161f;
+            --border: rgba(255, 255, 255, 0.07);
+            --accent: #6c63ff;
+            --accent2: #a78bfa;
+            --accent3: #38bdf8;
+            --text: #e8e8f0;
+            --muted: #7a7a96;
+            --white: #ffffff;
+            --success: #34d399;
+            --error: #f87171;
+            --nav-h: 70px;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ── NOISE OVERLAY ── */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+            opacity: .4;
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            height: var(--nav-h);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 48px;
+            background: rgba(10, 10, 15, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            transition: background .3s;
+        }
+
+        .nav-logo {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 1.4rem;
+            background: linear-gradient(135deg, var(--accent), var(--accent3));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: .85rem;
+            font-weight: 500;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            transition: color .25s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transition: transform .25s;
+        }
+
+        .nav-links a:hover {
+            color: var(--white);
+        }
+
+        .nav-links a:hover::after {
+            transform: scaleX(1);
+        }
+
+        /* ── HERO ── */
+        #home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            text-align: center;
+            padding: 120px 24px 80px;
+            overflow: hidden;
+        }
+
+        .hero-glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            pointer-events: none;
+        }
+
+        .hero-glow-1 {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(108, 99, 255, 0.15), transparent 70%);
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .hero-glow-2 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.1), transparent 70%);
+            bottom: 0;
+            right: -100px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 6px 18px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            font-size: .75rem;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--accent2);
+            margin-bottom: 28px;
+            background: rgba(108, 99, 255, 0.08);
+            animation: fadeUp .8s ease both;
+        }
+
+        .hero-name {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(3rem, 9vw, 6.5rem);
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            line-height: 1;
+            color: var(--white);
+            animation: fadeUp .8s .1s ease both;
+        }
+
+        .hero-title-wrap {
+            margin-top: 18px;
+            font-size: clamp(1rem, 2.5vw, 1.25rem);
+            color: var(--muted);
+            font-weight: 300;
+            min-height: 2em;
+            animation: fadeUp .8s .2s ease both;
+        }
+
+        #typewriter {
+            color: var(--accent3);
+            font-weight: 500;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.1em;
+            background: var(--accent3);
+            margin-left: 3px;
+            vertical-align: middle;
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: 0
+            }
+        }
+
+        .hero-btns {
+            margin-top: 42px;
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeUp .8s .35s ease both;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            border-radius: 10px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: .9rem;
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: transform .2s, box-shadow .2s, background .2s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), #8b5cf6);
+            color: #fff;
+            box-shadow: 0 0 30px rgba(108, 99, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 40px rgba(108, 99, 255, 0.45);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .btn-outline:hover {
+            transform: translateY(-3px);
+            background: var(--card);
+            border-color: var(--accent);
+        }
+
+        /* ── SECTIONS ── */
+        section {
+            padding: 100px 24px;
+            position: relative;
+        }
+
+        .section-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-size: .7rem;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--white);
+            margin-bottom: 60px;
+        }
+
+        /* ── ABOUT ── */
+        #about {
+            background: var(--bg2);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .info-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            transition: transform .25s, border-color .25s, box-shadow .25s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(108, 99, 255, 0.05), transparent);
+            opacity: 0;
+            transition: opacity .25s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(108, 99, 255, 0.35);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .info-card:hover::before {
+            opacity: 1;
+        }
+
+        .info-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(108, 99, 255, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .info-label {
+            font-size: .72rem;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--accent2);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .info-value {
+            color: var(--text);
+            font-size: .95rem;
+            line-height: 1.5;
+        }
+
+        .formation-item {
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+        }
+
+        .formation-year {
+            font-size: .72rem;
+            color: var(--accent3);
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .formation-name {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            color: var(--white);
+            font-size: 1rem;
+        }
+
+        .formation-sub {
+            font-size: .82rem;
+            color: var(--muted);
+        }
+
+        /* ── SKILLS ── */
+        #skills {
+            background: var(--bg);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            transition: transform .25s, border-color .25s, box-shadow .25s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(108, 99, 255, 0.35);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .skill-head {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .skill-icon {
+            font-size: 1.5rem;
+        }
+
+        .skill-name {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--white);
+        }
+
+        .skill-bar-wrap {
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 999px;
+            height: 6px;
+            overflow: hidden;
+        }
+
+        .skill-bar {
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--accent), var(--accent3));
+            width: 0;
+            transition: width 1.2s cubic-bezier(.25, .46, .45, .94);
+        }
+
+        .skill-desc {
+            margin-top: 12px;
+            font-size: .85rem;
+            color: var(--muted);
+        }
+
+        /* Languages */
+        .lang-grid {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .lang-pill {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 6px 14px;
+            font-size: .82rem;
+        }
+
+        .lang-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .lang-native {
+            background: var(--success);
+        }
+
+        .lang-inter {
+            background: var(--accent3);
+        }
+
+        /* ── EXPERIENCE ── */
+        #experience {
+            background: var(--bg2);
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 32px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: linear-gradient(to bottom, var(--accent), transparent);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 44px;
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: opacity .5s, transform .5s;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -38px;
+            top: 6px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 2px solid var(--bg2);
+            box-shadow: 0 0 10px rgba(108, 99, 255, 0.6);
+        }
+
+        .timeline-year {
+            font-size: .72rem;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--accent3);
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .timeline-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 22px 24px;
+            transition: border-color .25s, box-shadow .25s;
+        }
+
+        .timeline-card:hover {
+            border-color: rgba(108, 99, 255, 0.35);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .timeline-role {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            color: var(--white);
+            font-size: 1.05rem;
+        }
+
+        .timeline-desc {
+            font-size: .85rem;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        /* Qualités */
+        .qualities-wrap {
+            margin-top: 60px;
+        }
+
+        .qualities-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+
+        .qualities-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .quality-tag {
+            padding: 8px 20px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            font-size: .85rem;
+            color: var(--text);
+            background: var(--card);
+            transition: border-color .25s, background .25s, transform .2s;
+        }
+
+        .quality-tag:hover {
+            border-color: var(--accent);
+            background: rgba(108, 99, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* ── CONTACT ── */
+        #contact {
+            background: var(--bg);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            gap: 48px;
+        }
+
+        @media (max-width: 768px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                padding: 0 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+
+        .contact-info h3 {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--white);
+            margin-bottom: 24px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 18px;
+            padding: 16px 20px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            transition: border-color .25s, transform .2s;
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        .contact-item:hover {
+            border-color: var(--accent);
+            transform: translateX(4px);
+        }
+
+        .contact-item-icon {
+            font-size: 1.2rem;
+            width: 36px;
+            text-align: center;
+        }
+
+        .contact-item-text {
+            font-size: .9rem;
+        }
+
+        /* FORM */
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-label {
+            font-size: .75rem;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .form-input,
+        .form-textarea {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px 18px;
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            font-size: .9rem;
+            outline: none;
+            transition: border-color .25s, box-shadow .25s;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.15);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 130px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .btn-send {
+            padding: 14px 32px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            font-size: .95rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, var(--accent), #8b5cf6);
+            color: #fff;
+            transition: transform .2s, box-shadow .2s, opacity .2s;
+            box-shadow: 0 0 24px rgba(108, 99, 255, 0.25);
+        }
+
+        .btn-send:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 32px rgba(108, 99, 255, 0.4);
+        }
+
+        .btn-send:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .form-feedback {
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-size: .88rem;
+            font-weight: 500;
+            display: none;
+        }
+
+        .form-feedback.success {
+            display: block;
+            background: rgba(52, 211, 153, 0.1);
+            border: 1px solid rgba(52, 211, 153, 0.3);
+            color: var(--success);
+        }
+
+        .form-feedback.error {
+            display: block;
+            background: rgba(248, 113, 113, 0.1);
+            border: 1px solid rgba(248, 113, 113, 0.3);
+            color: var(--error);
+        }
+
+        /* ── EMAILJS NOTE ── */
+        .emailjs-note {
+            background: rgba(108, 99, 255, 0.08);
+            border: 1px solid rgba(108, 99, 255, 0.2);
+            border-radius: 12px;
+            padding: 18px 22px;
+            margin-bottom: 24px;
+            font-size: .83rem;
+            color: var(--accent2);
+            line-height: 1.6;
+        }
+
+        .emailjs-note strong {
+            color: var(--white);
+        }
+
+        .emailjs-note a {
+            color: var(--accent3);
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            text-align: center;
+            padding: 32px 24px;
+            border-top: 1px solid var(--border);
+            font-size: .82rem;
+            color: var(--muted);
+        }
+
+        /* ── ANIMATIONS ── */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity .7s ease, transform .7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Scroll progress bar */
+        #progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            z-index: 200;
+            background: linear-gradient(90deg, var(--accent), var(--accent3));
+            width: 0%;
+            transition: width .1s linear;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="progress-bar"></div>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-logo">MT</div>
+        <ul class="nav-links">
+            <li><a href="#home">Accueil</a></li>
+            <li><a href="#about">À propos</a></li>
+            <li><a href="#skills">Compétences</a></li>
+            <li><a href="#experience">Expérience</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section id="home">
+        <div class="hero-glow hero-glow-1"></div>
+        <div class="hero-glow hero-glow-2"></div>
+        <div class="hero-content">
+            <div class="hero-badge">✦ Disponible en alternance</div>
+            <h1 class="hero-name">MEHDERIC<br>TALBOT</h1>
+            <div class="hero-title-wrap">
+                <span id="typewriter"></span><span class="cursor"></span>
+            </div>
+            <div class="hero-btns">
+                <a href="#contact" class="btn btn-primary">📬 Me contacter</a>
+                <a href="#about" class="btn btn-outline">En savoir plus →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="section-inner">
+            <div class="section-label reveal">À propos</div>
+            <h2 class="section-title reveal">Informations personnelles</h2>
+            <div class="about-grid">
+                <div class="info-card reveal">
+                    <div class="info-icon">📍</div>
+                    <div class="info-label">Localisation</div>
+                    <div class="info-value">6 Rue des Lauriers<br>Saint-Claude<br>Basse-Terre, Guadeloupe</div>
+                </div>
+                <div class="info-card reveal">
+                    <div class="info-icon">📞</div>
+                    <div class="info-label">Téléphone</div>
+                    <div class="info-value">0690 48 49 27<br>0690 41 34 34</div>
+                </div>
+                <div class="info-card reveal">
+                    <div class="info-icon">✉️</div>
+                    <div class="info-label">Email</div>
+                    <div class="info-value">medodotalbot@gmail.com</div>
+                </div>
+                <div class="info-card reveal">
+                    <div class="info-icon">🚗</div>
+                    <div class="info-label">Permis</div>
+                    <div class="info-value">Permis B</div>
+                </div>
+                <div class="info-card reveal" style="grid-column: span 2;">
+                    <div class="info-icon">🎓</div>
+                    <div class="info-label">Formation</div>
+                    <div class="formation-item">
+                        <div class="formation-year">2025</div>
+                        <div class="formation-name">BAC PRO SN</div>
+                        <div class="formation-sub">Systèmes Numériques</div>
+                    </div>
+                    <div class="formation-item">
+                        <div class="formation-year">2021</div>
+                        <div class="formation-name">Brevet des Collèges</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+        <div class="section-inner">
+            <div class="section-label reveal">Compétences</div>
+            <h2 class="section-title reveal">Mes savoir-faire</h2>
+            <div class="skills-grid">
+                <div class="skill-card reveal">
+                    <div class="skill-head">
+                        <span class="skill-icon">🔧</span>
+                        <span class="skill-name">Maintenance</span>
+                    </div>
+                    <div class="skill-bar-wrap">
+                        <div class="skill-bar" data-width="85"></div>
+                    </div>
+                    <div class="skill-desc">Maintenance des ordinateurs, câblages réseaux</div>
+                </div>
+                <div class="skill-card reveal">
+                    <div class="skill-head">
+                        <span class="skill-icon">📦</span>
+                        <span class="skill-name">Installation</span>
+                    </div>
+                    <div class="skill-bar-wrap">
+                        <div class="skill-bar" data-width="80"></div>
+                    </div>
+                    <div class="skill-desc">Installation des équipements et services</div>
+                </div>
+                <div class="skill-card reveal">
+                    <div class="skill-head">
+                        <span class="skill-icon">💻</span>
+                        <span class="skill-name">Informatique & Électronique</span>
+                    </div>
+                    <div class="skill-bar-wrap">
+                        <div class="skill-bar" data-width="90"></div>
+                    </div>
+                    <div class="skill-desc">Expertise en systèmes informatiques et électroniques</div>
+                </div>
+                <div class="skill-card reveal">
+                    <div class="skill-head">
+                        <span class="skill-icon">🛠️</span>
+                        <span class="skill-name">Réparation</span>
+                    </div>
+                    <div class="skill-bar-wrap">
+                        <div class="skill-bar" data-width="78"></div>
+                    </div>
+                    <div class="skill-desc">Changement de plaque thermique, écrans, batteries</div>
+                </div>
+                <div class="skill-card reveal">
+                    <div class="skill-head">
+                        <span class="skill-icon">⚙️</span>
+                        <span class="skill-name">Paramétrage</span>
+                    </div>
+                    <div class="skill-bar-wrap">
+                        <div class="skill-bar" data-width="75"></div>
+                    </div>
+                    <div class="skill-desc">Paramétrage matériels informatiques (Matériel bateau)</div>
+                </div>
+                <div class="skill-card reveal">
+                    <div class="skill-head">
+                        <span class="skill-icon">📊</span>
+                        <span class="skill-name">Suite Office</span>
+                    </div>
+                    <div class="skill-bar-wrap">
+                        <div class="skill-bar" data-width="82"></div>
+                    </div>
+                    <div class="skill-desc">Maîtrise Word, Excel, PowerPoint</div>
+                </div>
+                <div class="skill-card reveal" style="grid-column: span 2;">
+                    <div class="skill-head">
+                        <span class="skill-icon">🌍</span>
+                        <span class="skill-name">Langues</span>
+                    </div>
+                    <div class="lang-grid">
+                        <div class="lang-pill"><span class="lang-dot lang-native"></span> Français — Natif</div>
+                        <div class="lang-pill"><span class="lang-dot lang-inter"></span> Anglais — Intermédiaire</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+        <div class="section-inner">
+            <div class="section-label reveal">Parcours</div>
+            <h2 class="section-title reveal">Expériences professionnelles</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">2024</div>
+                    <div class="timeline-card">
+                        <div class="timeline-role">Stagiaire à la RÉGION</div>
+                        <div class="timeline-desc">Stage en informatique</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">2024</div>
+                    <div class="timeline-card">
+                        <div class="timeline-role">Stagiaire chez MARC FELER</div>
+                        <div class="timeline-desc">Vieux Fort — Stage technique</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">2023</div>
+                    <div class="timeline-card">
+                        <div class="timeline-role">Stagiaire à la MAIRIE de ST CLAUDE</div>
+                        <div class="timeline-desc">Stage en services informatiques</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">2021</div>
+                    <div class="timeline-card">
+                        <div class="timeline-role">Stagiaire au CONSEIL DÉPARTEMENTAL</div>
+                        <div class="timeline-desc">Première expérience professionnelle</div>
+                    </div>
+                </div>
+            </div>
+            <div class="qualities-wrap reveal">
+                <div class="qualities-title">Qualités professionnelles</div>
+                <div class="qualities-list">
+                    <span class="quality-tag">Autonome</span>
+                    <span class="quality-tag">Esprit d'équipe</span>
+                    <span class="quality-tag">Rigoureux</span>
+                    <span class="quality-tag">Organisé</span>
+                    <span class="quality-tag">Actif</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <div class="section-inner">
+            <div class="section-label reveal">Contact</div>
+            <h2 class="section-title reveal">Me contacter</h2>
+            <div class="contact-grid">
+                <div class="reveal">
+                    <h3>Informations de contact</h3>
+                    <a class="contact-item" href="mailto:medodotalbot@gmail.com">
+                        <span class="contact-item-icon">✉️</span>
+                        <span class="contact-item-text">medodotalbot@gmail.com</span>
+                    </a>
+                    <a class="contact-item" href="tel:0690484927">
+                        <span class="contact-item-icon">📞</span>
+                        <span class="contact-item-text">0690 48 49 27</span>
+                    </a>
+                    <a class="contact-item" href="tel:0690413434">
+                        <span class="contact-item-icon">📱</span>
+                        <span class="contact-item-text">0690 41 34 34</span>
+                    </a>
+                    <div class="contact-item" style="cursor:default;">
+                        <span class="contact-item-icon">📍</span>
+                        <span class="contact-item-text">6 Rue des Lauriers, Saint-Claude<br>Basse-Terre,
+                            Guadeloupe</span>
+                    </div>
+                </div>
+
+                <div class="reveal">
+                    <div class="emailjs-note">
+                        ⚙️ <strong>Configuration EmailJS requise :</strong><br>
+                        Pour activer l'envoi d'email, créer un compte gratuit sur <a href="https://emailjs.com"
+                            target="_blank">emailjs.com</a>, puis remplacer dans le code :<br>
+                        <code>YOUR_PUBLIC_KEY</code> · <code>YOUR_SERVICE_ID</code> · <code>YOUR_TEMPLATE_ID</code>
+                    </div>
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="name">Nom</label>
+                                <input class="form-input" type="text" id="name" name="from_name" placeholder="Votre nom"
+                                    required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="email">Email</label>
+                                <input class="form-input" type="email" id="email" name="from_email"
+                                    placeholder="votre@email.com" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="subject">Sujet</label>
+                            <input class="form-input" type="text" id="subject" name="subject"
+                                placeholder="Objet du message" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="message">Message</label>
+                            <textarea class="form-textarea" id="message" name="message" placeholder="Votre message..."
+                                required></textarea>
+                        </div>
+                        <button type="submit" class="btn-send" id="submitBtn">📨 Envoyer le message</button>
+                        <div class="form-feedback" id="formFeedback"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        © 2026 MEHDERIC TALBOT — Tous droits réservés
+    </footer>
+
+    <script>
+        // ── EMAILJS INIT ── remplace les 3 valeurs ci-dessous
+        emailjs.init("MEpFNuBQWnN4UUSpU");
+        const EMAILJS_SERVICE = "service_kguwsay";
+        const EMAILJS_TEMPLATE = "YOUR_TEMPLATE_ID";
+
+        // ── SCROLL PROGRESS ──
+        window.addEventListener('scroll', () => {
+            const pct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+            document.getElementById('progress-bar').style.width = pct + '%';
+        });
+
+        // ── REVEAL ON SCROLL ──
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('visible');
+                    // animate skill bars
+                    e.target.querySelectorAll('.skill-bar').forEach(bar => {
+                        bar.style.width = bar.dataset.width + '%';
+                    });
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.reveal, .timeline-item').forEach(el => observer.observe(el));
+
+        // ── TYPEWRITER ──
+        const phrases = [
+            "Technicien Informatique",
+            "En alternance",
+            "Systèmes Numériques",
+            "Passionné d'informatique"
+        ];
+        let pi = 0, ci = 0, deleting = false;
+        const tw = document.getElementById('typewriter');
+
+        function type() {
+            const phrase = phrases[pi];
+            if (!deleting) {
+                tw.textContent = phrase.slice(0, ++ci);
+                if (ci === phrase.length) { deleting = true; setTimeout(type, 2000); return; }
+            } else {
+                tw.textContent = phrase.slice(0, --ci);
+                if (ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; }
+            }
+            setTimeout(type, deleting ? 50 : 90);
+        }
+        setTimeout(type, 800);
+
+        // ── CONTACT FORM ──
+        document.getElementById('contactForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            const fb = document.getElementById('formFeedback');
+            btn.disabled = true;
+            btn.textContent = '⏳ Envoi en cours...';
+            fb.className = 'form-feedback';
+
+            try {
+                await emailjs.sendForm(EMAILJS_SERVICE, EMAILJS_TEMPLATE, this);
+                fb.textContent = '✅ Message envoyé avec succès ! Je vous répondrai rapidement.';
+                fb.className = 'form-feedback success';
+                this.reset();
+            } catch (err) {
+                if (EMAILJS_SERVICE === 'YOUR_SERVICE_ID') {
+                    fb.textContent = '⚙️ EmailJS non configuré — remplacez les clés dans le code HTML (voir la note ci-dessus).';
+                } else {
+                    fb.textContent = '❌ Une erreur est survenue. Contactez-moi directement par email.';
+                }
+                fb.className = 'form-feedback error';
+            }
+            btn.disabled = false;
+            btn.textContent = '📨 Envoyer le message';
+        });
+    </script>
+</body>
+
+</html>
